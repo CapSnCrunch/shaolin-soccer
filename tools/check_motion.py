@@ -59,7 +59,7 @@ def verify(path):
 
 
 if __name__=='__main__':
-    root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent.parent
+    root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent.parent / "assets/models"
     models=sorted(p for p in root.glob('*.glb') if p.name!='football.glb')
     assert len(models)==10
     for model in models:

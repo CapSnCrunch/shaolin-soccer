@@ -118,7 +118,7 @@ def disc(r):
     return shape('Contact',[(r*cos(i*pi/12),r*.63*sin(i*pi/12),0) for i in range(24)],[tuple(range(24))],[shadow])
 def player(model):
     old=set(sc.objects)
-    bpy.ops.import_scene.gltf(filepath=str(root/(model+'.glb')))
+    bpy.ops.import_scene.gltf(filepath=str(root/'assets/models'/(model+'.glb')))
     rig=next(o for o in sc.objects if o not in old and o.type=='ARMATURE')
     clips={tr.name.split('_')[0]:tr.strips[0].action for tr in rig.animation_data.nla_tracks}
     rig.animation_data_clear()

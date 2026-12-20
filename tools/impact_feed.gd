@@ -11,7 +11,7 @@ func run():
 		quit(1)
 		return
 	DirAccess.make_dir_recursive_absolute(ROOT)
-	var w=load("res://match.tscn").instantiate()
+	var w=load("res://game/match/match.tscn").instantiate()
 	root.add_child(w)
 	var sim=w.sim
 	var file=FileAccess.open(ROOT+"mesh.bin",FileAccess.WRITE)

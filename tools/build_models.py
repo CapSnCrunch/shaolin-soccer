@@ -3,7 +3,7 @@ import bpy, math, os
 from math import cos,sin,pi,radians
 from pathlib import Path
 from mathutils import Euler, Vector
-out = Path(os.environ.get("CUP_EXPORT_DIR",Path(__file__).resolve().parent.parent))
+out = Path(os.environ.get("CUP_EXPORT_DIR",Path(__file__).resolve().parent.parent / "assets/models"))
 
 def smooth(x):
     x=max(0,min(1,x))

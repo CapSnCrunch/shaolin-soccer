@@ -11,7 +11,7 @@ func run():
 	if DisplayServer.get_name()!="headless":
 		quit(1)
 		return
-	var scene=load("res://match.tscn").instantiate()
+	var scene=load("res://game/match/match.tscn").instantiate()
 	root.add_child(scene)
 	var watch=scene.broadcast
 	watch.seek(3)

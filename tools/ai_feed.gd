@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless replay export. Use 60 Hz match ticks and sample at 30 fps.
-const Sim = preload("res://simulation.gd")
+const Sim = preload("res://game/match/simulation.gd")
 const FPS = 30
 var sim=Sim.new()
 var frame=0

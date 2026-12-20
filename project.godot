@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Mountain Cup"
-run/main_scene="res://match.tscn"
+run/main_scene="res://game/match/match.tscn"
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720

@@ -1,8 +1,10 @@
 # Mountain Cup
 
+Play.command lives at the project root. The other macOS shortcuts are in [launchers](../launchers).
+
 Double-click **Review.command** to start with a spin shot ready. Press F, then P to stage the next move. **Play.command** starts an ordinary single-player match. **Models.command** opens the character viewer. Existing Godot processes keep their loaded scripts and models. Relaunch to pick up edits.
 
-These launchers use Godot 4.8 in ~/Applications. For a fresh checkout, import project.godot first. The game scene is match.tscn and F5 starts a match.
+These launchers use Godot 4.8 in ~/Applications. For a fresh checkout, import project.godot first. The game scene is game/match/match.tscn and F5 starts a match.
 
 ## Watch and share
 
@@ -70,7 +72,7 @@ UDP 24711. The host runs Shaolin and the joining human controls Team Evil. The h
 
 ## Prototype scope
 
-Eight athletic models and two sideline coaches share procedural Blender rigs. The 22 slots have individually tuned skills, several using shared dash, shot, interception or pass mechanics. The five yellow field specialists, keeper options and two opposing specialists draw on the [cast descriptions](https://en.wikipedia.org/wiki/Shaolin_Soccer#Cast). Other roles and moves fill gaps in the cast list. Faces and mascot patches are original stand-ins. The number for the red keeper is provisional. See [visual research](../ART_RESEARCH.md).
+Eight athletic models and two sideline coaches share procedural Blender rigs. The 22 slots have individually tuned skills, several using shared dash, shot, interception or pass mechanics. The five yellow field specialists, keeper options and two opposing specialists draw on the [cast descriptions](https://en.wikipedia.org/wiki/Shaolin_Soccer#Cast). Other roles and moves fill gaps in the cast list. Faces and mascot patches are original stand-ins. The number for the red keeper is provisional. See [visual research](ART_RESEARCH.md).
 
 The 17 athlete clips use 60 Hz procedural keyframes with delayed hair and garment motion baked into the rig. Long hair trails the head and the shirt hem and loose cuffs move with each stride. Match animations are supplemented by rotations, lift, effects and joint-based ball placement. No finger articulation, full cloth simulation, joint-based ragdoll or motion capture. Ball contact, crossbar alignment and foot planting remain approximate. The scoreboard follows match time. Crowd close-ups use rigged fans. Shirt tears are a material effect with animated fragments. Knockbacks use scripted motion and skeletal poses. Sound is synthesized. Arcade rebounds replace throw-ins, corners and goal kicks. No fouls, offsides, referee or formal substitutions system.
 
@@ -82,9 +84,22 @@ Run from project root. The first command regenerates the GLBs and overwrites man
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/build_models.py
 python3 tools/check_motion.py
 ~/Applications/Godot.app/Contents/MacOS/Godot --headless --import
-~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests.gd
-~/Applications/Godot.app/Contents/MacOS/Godot --headless --script integration.gd
-~/Applications/Godot.app/Contents/MacOS/Godot --headless --script motion_test.gd
+~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/tests.gd
+~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/integration.gd
+~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/motion_test.gd
+~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/director_test.gd -- --highlights
 ```
 
-Simulation and AI live in simulation.gd. lan.gd handles inputs and snapshots. match.gd handles presentation and staging, effects.gd and sound.gd handle effects. arena.gd builds the stadium. studio.gd previews models and hud.gd draws the overlay.
+## Project layout
+
+| Folder | Contents |
+| --- | --- |
+| [game/match](../game/match) | Match scene, rules, AI and LAN play |
+| [game/players](../game/players) | Kits and procedural movement |
+| [game/stadium](../game/stadium) | Arena, spectators, weather and turf |
+| [game/presentation](../game/presentation) | HUD, effects, sound and goal cinematics |
+| [game/replays](../game/replays) | AI showcases, broadcast and recording |
+| [game/studio](../game/studio) | Model viewer |
+| [assets](../assets) | Models, audio and textures |
+| [tests](../tests) | Headless Godot checks |
+| [tools](../tools) | Asset generation, animation validation and video production |

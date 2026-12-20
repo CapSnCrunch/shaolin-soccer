@@ -1,6 +1,6 @@
 extends SceneTree
 ## Run once with Godot --headless --script tools/cues.gd before mix_reel.py.
-const Sound = preload("res://sound.gd")
+const Sound = preload("res://game/presentation/sound.gd")
 const OUT = "/tmp/cup-audio"
 
 func _initialize():

@@ -8,7 +8,7 @@ from pathlib import Path
 import wave
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / "assets/audio"
 RATE = 24000
 BEAT = .5
 TAU = 2 * np.pi

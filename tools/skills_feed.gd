@@ -9,7 +9,7 @@ func run():
 	if DisplayServer.get_name()!="headless":
 		quit(1)
 		return
-	var world=load("res://match.tscn").instantiate()
+	var world=load("res://game/match/match.tscn").instantiate()
 	root.add_child(world)
 	var sim=world.sim
 	var cases={}

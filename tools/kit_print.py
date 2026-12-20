@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FONTS = Path('/System/Library/Fonts')
 DIN = FONTS / 'Supplemental/DIN Condensed Bold.ttf'
 HAN = FONTS / 'STHeiti Medium.ttc'
-NUM = json.loads((ROOT/'simulation.gd').read_text().split('const NUM = ')[1].splitlines()[0])
+NUM = json.loads((ROOT/'game/match/simulation.gd').read_text().split('const NUM = ')[1].splitlines()[0])
 SLOTS = [
     ('Mui','阿梅'), ('Hooking Leg','貓仔'), ('Iron Shirt','田雞'),
     ('Centre Back','中堅'), ('Full Back','閘位'), ('Light Weight Vest','肥仔聰'),
@@ -35,4 +35,4 @@ for i, (name, local) in enumerate(SLOTS):
     print_line(local,HAN,97,64,278,9)
     print_line(str(NUM[i] if i<22 else NUM[0]),DIN,186,289,285,5)
     atlas.paste(tile,(i%6*W,i//6*H))
-atlas.save(ROOT/'kit_print.png',optimize=True)
+atlas.save(ROOT/'assets/textures/kit_print.png',optimize=True)

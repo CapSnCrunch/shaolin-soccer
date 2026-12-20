@@ -61,8 +61,8 @@ def score():
         grain*=np.minimum(1,t*1300)*np.exp(-t*decay)*np.minimum(1,(seconds-t)*85)
         fx[start:start+len(t)] += grain[:,None]*weight*np.sqrt([1-pan,1+pan])
 
-    play(0,ROOT/'match_music.wav',.75,dest=bed)
-    play(0,ROOT/'stadium.wav',.17,dest=bed)
+    play(0,ROOT/'assets/audio/match_music.wav',.75,dest=bed)
+    play(0,ROOT/'assets/audio/stadium.wav',.17,dest=bed)
     cue(12,'sweep',.24,.85)
     detail(17,.56,.068,22,3.9)
     cue(24,'catch',.55,.80)
