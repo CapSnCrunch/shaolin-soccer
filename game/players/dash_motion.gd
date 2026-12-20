@@ -138,6 +138,8 @@ const AIR_KICK={
 	"tuck":[-10,-13,-13,-11,-5,-3]
 }
 
+# Give the shoulders a deeper wind-up and release the elbows later. Weight
+# by the original pose so down/rise share an identical grounded endpoint.
 static func _make(source,data):
 	var clip=Animation.new()
 	clip.length=data.time.back()
@@ -163,8 +165,17 @@ static func _make(source,data):
 						"upper-1": bank=-data.balance[k]
 						"thigh1": bank=5.
 						"thigh-1": bank=data.tuck[k]
+					var pitch=float(data[bone][k])
+					var load=sin(PI*t/clip.length)
+					if bone.begins_with("upper"):
+						bank*=1.+.22*load
+						pitch+=load*clampf(pitch*.27,-15.,15.)
+					elif bone.begins_with("fore"):
+						pitch-=load*clampf(-pitch*.31,0.,23.)
+					elif bone=="head":
+						pitch-=load*clampf(float(data.chest[k])*.18,-8.,8.)
 					var yaw=data.twist[k]*{"root":1.,"chest":-1.6,"head":.6}.get(bone,0.)
-					q=Quaternion.from_euler(Vector3(deg_to_rad(data[bone][k]),deg_to_rad(yaw),deg_to_rad(bank)))
+					q=Quaternion.from_euler(Vector3(deg_to_rad(pitch),deg_to_rad(yaw),deg_to_rad(bank)))
 				clip.rotation_track_insert_key(track,t,q)
 	return clip
 

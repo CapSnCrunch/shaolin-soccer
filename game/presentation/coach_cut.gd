@@ -80,6 +80,7 @@ func _build():
 	for kit in ["coachgold","coachblack"]:
 		var model=load("res://assets/models/"+kit+".glb").instantiate()
 		add_child(model)
+		preload("res://game/players/kit.gd").apply(model,0,kit)
 		model.find_child("AnimationPlayer",true,false).active=false
 		var sk=model.find_children("*","Skeleton3D",true,false)[0]
 		sk.reset_bone_poses()
@@ -140,9 +141,9 @@ func show_goal(cam,progress,team):
 		var lift=smoothstep(.05,.295,t)-.38*smoothstep(.5,.705,t)+.32*smoothstep(.705,.84,t)
 		model.position=Vector3(.13*t,.397*rise-dip,.06*t)
 		_pose(sk,"chest",1.2*dip-.14*rise,.08*lift,-.21+.37*lift)
-		_pose(sk,"head",-.19*lift,.066*sin(12*t),.12)
+		_pose(sk,"head",-.23*lift,.084*sin(12*t-.35),.12)
 		_pose(sk,"upper1",-.23-.34*rise,.36+2.4*lift)
-		_pose(sk,"fore1",-.96+.69*lift)
+		_pose(sk,"fore1",-1.14+.86*lift)
 		_pose(sk,"upper-1",.09+.31*rise,-.27-.78*lift)
 		_pose(sk,"fore-1",-1.2+.18*rise)
 		for side in [-1,1]:
@@ -160,7 +161,7 @@ func show_goal(cam,progress,team):
 		var arch=.13*sqrt(laugh)+.086*bounce
 		model.position=Vector3(0,.014*bounce,0)
 		_pose(sk,"chest",.09-arch,.044*sin(11*t),.23-.31*smoothstep(.05,.92,t))
-		_pose(sk,"head",-.02-.22*laugh-.11*bounce,.034*bounce,.11)
+		_pose(sk,"head",-.02-.24*laugh-.13*sin(32*t-.45)*laugh,.034*bounce,.11)
 		for side in [-1,1]:
 			_pose(sk,"upper"+str(side),-.11+.33*side+.08*bounce,.32*side)
 			_pose(sk,"fore"+str(side),-1.42+.6*side+.14*bounce,side*.46)
