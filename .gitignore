@@ -1,0 +1,16 @@
+.godot/
+.DS_Store
+*.blend1
+
+Highlights/
+__pycache__/
+
+Recordings/
+/previews/
+/coaches.png*
+/pitch.png*
+/goalkeeper-study.png*
+/lineup.png*
+/portrait.png*
+.env
+.env.*
