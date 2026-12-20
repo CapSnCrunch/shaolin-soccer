@@ -23,4 +23,10 @@ Play against the computer, face another player over LAN, or watch two AI teams p
 
 **Sky Leap** keeps the camera behind the runner as he carries the ball over a challenge.
 
+## Character study
+
+![Five athletes wearing the redesigned kits in the Godot viewer](docs/media/models/group-0.jpg)
+
+[See the redesigned players, coaches and animation poses](docs/human-models.md). The match clips above show the earlier character models.
+
 This is a playable prototype. Character models, animations and effects are still in development.

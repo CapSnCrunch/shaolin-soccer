@@ -169,7 +169,7 @@ func show_goal(cam,progress,team):
 		cam.global_position=to_global(Vector3(.77-.99*t,1.44-.14*t,1.64+.72*t))
 		cam.look_at(to_global(Vector3(.06,1.517-.083*t,0)),Vector3.UP)
 	var head=sk.get_bone_global_pose(sk.find_bone("head"))
-	lips.transform=Transform3D(head.basis.scaled_local(lips.scale),head*Vector3(0,.063,.107))
+	lips.transform=Transform3D(head.basis.scaled_local(lips.scale),head*Vector3(0,.065,.119))
 	for i in smoke.size():
 		var puff=smoke[i]
 		var age=(t-.011*i)/.68
