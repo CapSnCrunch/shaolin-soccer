@@ -608,7 +608,8 @@ func pose(i,dt):
 		anim.seek(phase*anim.get_animation(motion).length,true)
 		anim.advance(0)
 	else:
-		anim.speed_scale=clampf(.54+stride_speed[i]*.078,.58,1.65) if motion=="run" else 1
+		# The baked sole travels 0.1 metres per 60 Hz stance sample.
+		anim.speed_scale=clampf(stride_speed[i]/6.0,.58,1.65) if motion=="run" else 1
 
 func joint(i,bone,offset=Vector3.ZERO):
 	var rig=rigs[i]

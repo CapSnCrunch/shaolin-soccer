@@ -72,13 +72,21 @@ UDP 24711. The host runs Shaolin and the joining human controls Team Evil. The h
 
 ## Prototype scope
 
-Eight athletic models and two sideline coaches share procedural Blender rigs. The 22 slots have individually tuned skills, several using shared dash, shot, interception or pass mechanics. The five yellow field specialists, keeper options and two opposing specialists draw on the [cast descriptions](https://en.wikipedia.org/wiki/Shaolin_Soccer#Cast). Other roles and moves fill gaps in the cast list. Faces and mascot patches are original stand-ins. The number for the red keeper is provisional. See [visual research](ART_RESEARCH.md).
+Eight athletic models and two sideline coaches share procedural Blender rigs. The 22 slots have individually tuned skills, several using shared dash, shot, interception or pass mechanics. The five yellow field specialists, keeper options and two opposing specialists draw on the [cast descriptions](https://en.wikipedia.org/wiki/Shaolin_Soccer#Cast). Other roles and moves fill gaps in the cast list. The facial sculpts and mascot patches are stand-ins. The number for the red keeper is provisional. See [visual research](ART_RESEARCH.md).
 
 The 17 athlete clips use 60 Hz procedural keyframes with delayed hair and garment motion baked into the rig. Long hair trails the head and the shirt hem and loose cuffs move with each stride. Match animations are supplemented by rotations, lift, effects and joint-based ball placement. No finger articulation, full cloth simulation, joint-based ragdoll or motion capture. Ball contact, crossbar alignment and foot planting remain approximate. The scoreboard follows match time. Crowd close-ups use rigged fans. Shirt tears are a material effect with animated fragments. Knockbacks use scripted motion and skeletal poses. Sound is synthesized. Arcade rebounds replace throw-ins, corners and goal kicks. No fouls, offsides, referee or formal substitutions system.
 
+## Character assets
+
+The shared head and arm geometry in `tools/anatomy.npz` derives from Blender Studio’s [Human Base Meshes 1.4.1](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip), Body Male – Realistic (CC0). The generator fits the sculpt and baked color samples to each soccer rig. `tools/groom.py` projects the hair roots onto the fitted scalp and weights the tips to `hair_flow`. The two shaved heads skip this step.
+
+Keep the GLBs and `game/players/kit.gd` together. The shader uses the exported UV ranges to separate cloth, skin, hair, eyes and footwear. It reads the face color from `complexion.png`, normal XY and roughness from `dermis.png`, and garment detail from `brocade.png` and `knit.png`. Both the studio and the match use this shader.
+
+Keep the eight player imports at 60 Hz to preserve the run's planted frames. The 40-interval cycle is authored at 6 m/s. Run `tests/stance_test.gd` to check minimum boot height and forward drift at that speed. The test samples each foot at 120 Hz on level ground.
+
 ## Development
 
-Run from project root. The first command regenerates the GLBs and overwrites manual edits to them.
+Run from the project root. The first command uses Blender 4.5 to regenerate all GLBs and overwrites manual edits to them. Append `-- striker black` to rebuild just those two models.
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/build_models.py
@@ -87,6 +95,7 @@ python3 tools/check_motion.py
 ~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/tests.gd
 ~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/integration.gd
 ~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/motion_test.gd
+~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/stance_test.gd
 ~/Applications/Godot.app/Contents/MacOS/Godot --headless --script tests/director_test.gd -- --highlights
 ```
 

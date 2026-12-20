@@ -5,7 +5,6 @@ const CLIPS=["idle","signature","run","kick","jump","save","meteor","header","sp
 const SPECIAL=["meteor","leap","spiral","crush","sky","idle","idle","header","hook","reflex"]
 var models=[]
 var captions=[]
-const NUMBERS=["10","6","","21","9","","","11","2","1"]
 const BOOTS=["TOP","SIDE","SOLE"]
 var platforms=[]
 var selected=-1
@@ -54,7 +53,7 @@ func _ready():
 		add_child(m)
 		models.append(m)
 		m.rotation.y = -0.28
-		_number(m,models.size()-1)
+		preload("res://game/players/kit.gd").apply(m,[10,5,0,11,21,0,0,9,1,0][models.size()-1],kit)
 	for i in models.size():
 		var x = (i%5-2)*1.14
 		models[i].position.x = x
@@ -113,27 +112,6 @@ func _ready():
 		_boot_view(1)
 		await _capture("boots")
 		get_tree().quit()
-
-func _number(m,i):
-	if NUMBERS[i].is_empty(): return
-	var socket=BoneAttachment3D.new()
-	m.find_children("*","Skeleton3D",true,false)[0].add_child(socket)
-	socket.bone_name="chest"
-	var shirt=Label3D.new()
-	shirt.text=NUMBERS[i]
-	shirt.font_size=88
-	shirt.pixel_size=.0028
-	shirt.outline_size=0
-	shirt.modulate=Color.WHITE if i in [3,4] else Color("301a16")
-	shirt.position=Vector3(0,.245,-.154 if i in [0,1,7,8] else -.14)
-	shirt.rotation.y=PI
-	socket.add_child(shirt)
-	if i in [3,4]:
-		var front=shirt.duplicate()
-		front.rotation.y=0
-		front.position=Vector3(-.075,.278,.142)
-		front.pixel_size=.00107
-		socket.add_child(front)
 
 func _capture(stem):
 	for i in 6: await RenderingServer.frame_post_draw
